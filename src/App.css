@@ -1,0 +1,694 @@
+/* src/App.css
+   Primary app styles. This file is ready to paste into src/App.css and includes:
+   - Existing Baloo 2 headline font
+   - Noto Sans fonts for Telugu, Kannada, Tamil, and Malayalam for native-script rendering
+   - All existing app styles (header, lesson cards, quiz, chat, result)
+   - Script-specific helper classes (.lang-telugu/.lang-kannada/.lang-tamil/.lang-malayalam)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&family=Noto+Sans+Kannada&family=Noto+Sans+Tamil&family=Noto+Sans+Malayalam&display=swap');
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  font-family: 'Baloo 2', 'Segoe UI', Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+.app-root {
+  max-width: 760px;
+  margin: 48px auto 0 auto;
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: 0 8px 40px 4px #b5b9e033, 0 2px 8px #d9e2ec44;
+  padding-bottom: 38px;
+  overflow: hidden;
+}
+
+/* --- Header --- */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36px 40px 0 40px;
+  background: linear-gradient(90deg, #6dd5ed 0%, #f4fcfa 100%);
+  border-radius: 0 0 32px 32px;
+  min-height: 110px;
+  box-shadow: 0 2px 16px #6dd5ed33;
+}
+
+.app-title {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: #365f91;
+  letter-spacing: 1px;
+  font-family: 'Baloo 2', cursive, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- Controls --- */
+.header-controls, .auth-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.language-select {
+  font-size: 1.12em;
+  border-radius: 13px;
+  padding: 10px 24px;
+  border: 2px solid #d9e2ec;
+  background: #f8fafc;
+  color: #365f91;
+  font-weight: 700;
+  transition: border-color 0.2s;
+  box-shadow: 0 2px 8px #b5b9e01a;
+}
+.language-select:focus {
+  outline: none;
+  border-color: #ffe066;
+}
+
+.search-btn {
+  background: #fff;
+  color: #365f91;
+  border: 2px solid #e3e7ef;
+  font-size: 1.09em;
+  padding: 8px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 10px #b5b9e022;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.search-btn:hover {
+  background: #f4fcfa;
+  color: #1c4966;
+  border-color: #ffe066;
+}
+
+.secondary-btn {
+  background: #fff;
+  color: #6dd5ed;
+  border: 2px solid #6dd5ed;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 1.15em;
+  padding: 13px 38px;
+  cursor: pointer;
+  box-shadow: 0 2px 12px #b5b9e022;
+  transition: background 0.18s, color 0.15s, border-color 0.15s;
+}
+.secondary-btn:hover {
+  background: #e7f6ff;
+  color: #1c4966;
+  border-color: #ffe066;
+}
+
+.auth-controls {
+  font-size: 1.2em;
+  color: #365f91;
+}
+.auth-controls span {
+  background: #ffe066;
+  color: #365f91;
+  border-radius: 8px;
+  padding: 4px 10px;
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+/* --- Daily Reminder --- */
+.daily-reminder {
+  background: linear-gradient(90deg, #e7f6ff 40%, #f8fafc 100%);
+  color: #365f91;
+  font-weight: 600;
+  font-size: 1.09em;
+  padding: 12px 22px;
+  border-radius: 14px;
+  margin: 18px auto 0 auto;
+  max-width: 640px;
+  box-shadow: 0 2px 10px #6dd5ed11;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  border: 2px solid #e7f6ff;
+}
+.reminder-icon {
+  font-size: 1.25em;
+}
+
+/* --- Section Title --- */
+.section-title {
+  font-size: 1.65em;
+  font-weight: 700;
+  color: #365f91;
+  margin-top: 38px;
+  margin-bottom: 14px;
+  margin-left: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Baloo 2', cursive, sans-serif;
+  text-shadow: 0 2px 8px #b5b9e033;
+}
+.section-title::before {
+  content: "📚";
+  font-size: 1.18em;
+}
+
+/* --- Progress Summary --- */
+.lesson-progress-summary {
+  margin-left: 36px;
+  margin-bottom: 14px;
+  color: #4c5e6b;
+  font-size: 1.09em;
+  font-weight: 600;
+}
+
+/* --- Lesson List & Cards --- */
+.lesson-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 0 36px;
+}
+
+.lesson-card {
+  background: linear-gradient(135deg, #f8fafc 85%, #e7f6ff 100%);
+  border-radius: 18px;
+  box-shadow: 0 6px 22px #b5b9e044;
+  padding: 28px 20px;
+  min-width: 200px;
+  cursor: pointer;
+  position: relative;
+  border: 2px solid #e7f6ff;
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.lesson-card:hover {
+  box-shadow: 0 18px 32px #ffe06688;
+  border-color: #ffe066;
+  transform: scale(1.05);
+}
+
+.lesson-card.completed {
+  border-color: #6dd5ed;
+  background: linear-gradient(90deg, #e7f6ff 80%, #f8fafc 100%);
+  box-shadow: 0 0 0 3px #6dd5ed44;
+}
+.lesson-card.completed::after {
+  content: "⭐";
+  color: #ffe066;
+  font-size: 1.5em;
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-weight: bold;
+}
+
+.lesson-title {
+  font-size: 1.22em;
+  color: #365f91;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.lesson-desc {
+  font-size: 1em;
+  color: #4c5e6b;
+  font-weight: 400;
+}
+.lesson-status {
+  margin-top: 10px;
+  color: #6dd5ed;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+/* --- Lesson Phrase Card Grid --- */
+.phrase-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.phrase-card {
+  background: #fffbe6;
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 3px 20px #fee44033;
+  border: 2px solid #e7f6ff;
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+  transition: box-shadow 0.18s, border-color 0.18s;
+}
+
+.phrase-card:hover {
+  box-shadow: 0 8px 32px #fee44055;
+  border-color: #fee440;
+}
+
+.phrase-foreign {
+  font-size: 1.5em;
+  color: #3ddc91;
+  font-weight: bold;
+}
+.phrase-en {
+  color: #333;
+  font-size: 1.08em;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.phrase-pron {
+  color: #889;
+  font-size: 0.98em;
+  margin-top: 2px;
+}
+
+.phrase-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.audio-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3em;
+  color: #6dd5ed;
+  margin-right: 4px;
+  transition: color 0.15s;
+}
+.audio-btn:hover {
+  color: #ffe066;
+}
+.bookmark-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3em;
+  color: #ffe066;
+  transition: color 0.15s;
+}
+.bookmark-btn:hover {
+  color: #ffd600;
+}
+
+/* Script-specific classes for native script rendering */
+.lang-telugu {
+  font-family: 'Noto Sans Telugu', 'Noto Sans', sans-serif;
+  line-height: 1.28;
+}
+
+.lang-kannada {
+  font-family: 'Noto Sans Kannada', 'Noto Sans', sans-serif;
+  line-height: 1.28;
+}
+
+.lang-tamil {
+  font-family: 'Noto Sans Tamil', 'Noto Sans', sans-serif;
+  line-height: 1.28;
+}
+
+.lang-malayalam {
+  font-family: 'Noto Sans Malayalam', 'Noto Sans', sans-serif;
+  line-height: 1.28;
+}
+
+/* --- LearnScreen --- */
+.lesson-main-title {
+  font-size: 1.4em;
+  margin: 24px 0 8px 0;
+  color: #365f91;
+  font-family: 'Baloo 2', cursive, sans-serif;
+  font-weight: 700;
+}
+
+.lesson-grammar, .lesson-culture {
+  background: #e7f6ff;
+  border-radius: 13px;
+  padding: 14px 20px;
+  margin-bottom: 14px;
+  color: #365f91;
+  font-size: 1em;
+  border-left: 5px solid #6dd5ed;
+}
+
+/* --- Quiz Screen --- */
+.quiz-screen {
+  max-width: 540px;
+  margin: 40px auto;
+  background: linear-gradient(95deg, #e7f6ff 88%, #f8fafc 100%);
+  border-radius: 18px;
+  box-shadow: 0 6px 22px #d9e2ec33;
+  padding: 38px 28px;
+  border: 2px solid #e7f6ff;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.quiz-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #365f91;
+  font-size: 1.13em;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.quiz-card {
+  background: linear-gradient(135deg, #f8fafc 85%, #e7f6ff 100%);
+  border-radius: 16px;
+  box-shadow: 0 3px 20px #c3cfe244;
+  padding: 24px 20px;
+}
+
+.quiz-question-row {
+  font-size: 1.18em;
+  color: #365f91;
+  font-weight: bold;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.quiz-option {
+  font-size: 1.08em;
+  background: #e7f6ff;
+  border-radius: 13px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  border: 2px solid #f8fafc;
+  cursor: pointer;
+  transition: box-shadow 0.18s, border-color 0.18s;
+  font-weight: 500;
+}
+
+.quiz-option:hover {
+  border-color: #ffe066;
+  background: #f4fcfa;
+}
+.quiz-option input[type="radio"] {
+  accent-color: #ffe066;
+  margin-right: 18px;
+  width: 22px;
+  height: 22px;
+}
+
+.quiz-fill {
+  font-size: 1.13em;
+  border-radius: 13px;
+  border: 2px solid #e7f6ff;
+  padding: 13px 18px;
+  margin-top: 7px;
+  width: 100%;
+  max-width: 420px;
+  background: #f8fafc;
+}
+.quiz-fill:focus {
+  border-color: #ffe066;
+  outline: none;
+  background: #e7f6ff;
+}
+
+.primary-btn, .quiz-me-btn, .submit-btn {
+  background: linear-gradient(90deg, #ffe066 60%, #6dd5ed 100%);
+  color: #365f91;
+  border: none;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 1.13em;
+  padding: 13px 38px;
+  cursor: pointer;
+  margin-top: 12px;
+  box-shadow: 0 2px 14px #6dd5ed33;
+  transition: background 0.18s, color 0.15s, border-color 0.15s;
+}
+
+.primary-btn:hover, .quiz-me-btn:hover, .submit-btn:hover {
+  background: linear-gradient(90deg, #ffd600 60%, #6dd5ed 100%);
+  color: #1c4966;
+}
+/* src/App.css
+   Paste this content into your existing App.css or append the chat-block below if you already have the rest of your styles.
+   This block includes the chat styles and a few responsive tweaks.
+*/
+
+/* --- Chat window styles --- */
+/* Append these lines to your src/App.css (chat min button + small tweaks) */
+
+/* small circular chat icon shown when chat is collapsed */
+.chat-min-button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(180deg,#19b1d8,#26c6ea);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(16,64,96,0.12);
+  cursor: pointer;
+  z-index: 100000;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.chat-min-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(16,64,96,0.16);
+}
+
+/* small badge to indicate unread/active (optional visual) */
+.chat-min-button .chat-min-badge {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.95;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+/* ensure chat-window not covered by min button when open */
+.chat-window {
+  margin-bottom: 12px;
+}
+
+.chat-window {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 360px;
+  max-width: calc(100vw - 36px);
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ffffff, #f4fcff);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(20,30,60,0.12);
+  border: 1px solid rgba(12,80,120,0.06);
+  z-index: 99999;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.chat-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding: 12px 14px;
+  background: linear-gradient(90deg,#e7f6ff,#f8fafc);
+  border-bottom: 1px solid #e7f6ff;
+  gap:8px;
+}
+
+.chat-header .chat-header-actions {
+  display:flex;
+  gap:8px;
+}
+
+.chat-body {
+  flex: 1 1 auto;
+  padding: 12px;
+  overflow-y: auto;
+  background: linear-gradient(180deg,#fbfeff,#f8fbff);
+}
+
+.chat-message {
+  margin-bottom: 10px;
+  max-width: 86%;
+  display: inline-block;
+  clear: both;
+}
+
+.chat-message.bot {
+  background: #e7f6ff;
+  color: #104060;
+  padding: 10px 12px;
+  border-radius: 10px;
+  float: left;
+  box-shadow: 0 2px 8px rgba(17,78,120,0.04);
+}
+
+.chat-message.user {
+  background: #fffbe6;
+  color: #24343a;
+  padding: 10px 12px;
+  border-radius: 10px;
+  float: right;
+  box-shadow: 0 2px 8px rgba(17,78,120,0.04);
+}
+
+.chat-message-text {
+  font-size: 0.96em;
+  line-height: 1.25;
+}
+
+.chat-input-row {
+  display:flex;
+  gap:8px;
+  padding: 12px;
+  border-top: 1px solid #e7f6ff;
+  background: #fff;
+}
+
+.chat-input-row input {
+  flex: 1 1 auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e7f6ff;
+  font-size: 0.95em;
+}
+
+.chat-input-row input:focus {
+  outline: none;
+  border-color: #ffe066;
+  box-shadow: 0 2px 12px rgba(101, 170, 230, 0.08);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .chat-window {
+    width: 320px;
+    height: 56vh;
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chat-window {
+    width: calc(100vw - 24px);
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    height: 60vh;
+  }
+}
+
+/* --- Result Screen --- */
+.result-screen {
+  max-width: 520px;
+  margin: 40px auto;
+  background: linear-gradient(95deg, #e7f6ff 88%, #f8fafc 100%);
+  border-radius: 18px;
+  box-shadow: 0 6px 22px #d9e2ec33;
+  padding: 38px 28px;
+  border: 2px solid #e7f6ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.result-status {
+  font-size: 2em;
+  font-weight: bold;
+  color: #3ddc91;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.result-question {
+  font-size: 1.12em;
+  color: #365f91;
+  margin-bottom: 12px;
+  text-align: left;
+  width: 100%;
+}
+
+.result-answer {
+  font-size: 1.25em;
+  color: #1c4966;
+  font-weight: 700;
+  background: #fffbe6;
+  padding: 10px 22px;
+  border-radius: 13px;
+  margin-bottom: 18px;
+  width: 100%;
+  text-align: left;
+}
+
+.result-score {
+  font-size: 1.13em;
+  color: #6dd5ed;
+  font-weight: bold;
+  margin-bottom: 28px;
+}
+
+.next-btn {
+  background: linear-gradient(90deg, #ffe066 60%, #6dd5ed 100%);
+  color: #365f91;
+  border: none;
+  border-radius: 13px;
+  font-weight: 700;
+  font-size: 1.09em;
+  padding: 13px 34px;
+  cursor: pointer;
+  margin-top: 12px;
+  box-shadow: 0 2px 12px #b5b9e022;
+  transition: background 0.18s, color 0.15s;
+}
+.next-btn:hover {
+  background: linear-gradient(90deg, #ffd600 60%, #6dd5ed 100%);
+  color: #1c4966;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .app-root, .lesson-list, .learn-screen {
+    max-width: 99vw;
+    padding: 8px !important;
+    gap: 14px;
+  }
+  .section-title, .lesson-progress-summary {
+    margin-left: 8px;
+  }
+  .phrase-list-grid, .quiz-screen, .result-screen {
+    padding: 8px !important;
+  }
+}
