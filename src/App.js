@@ -17,49 +17,40 @@ import useStreak from "./useStreak";
 import Chatbot from "./Chatbot";
 import BookmarksPanel from "./BookmarksPanel";
 
-const MAX_QUESTIONS = 10; // enforce max
+const MAX_QUESTIONS = 10;
 const LANGUAGES = Object.keys(lessonsData || {});
 
 function App() {
-  // --- Auth + user state ---
   const { user, login, logout, loading } = useAuth();
   const [guest, setGuest] = useState(null);
 
-  // --- UI state ---
   const [showProfile, setShowProfile] = useState(false);
   const [language, setLanguage] = useState(LANGUAGES[0] || "Telugu");
-  const [screen, setScreen] = useState("map"); // map | learn | quiz | result
+  const [screen, setScreen] = useState("map");
   const [searchOpen, setSearchOpen] = useState(false);
   const [showEmailAuth, setShowEmailAuth] = useState(false);
   const [showBookmarks, setShowBookmarks] = useState(false);
 
-  // --- Lesson/Quiz state ---
   const [lessonIdx, setLessonIdx] = useState(0);
-  const [quizIdx, setQuizIdx] = useState(0); // used only for prebuilt quiz stepping
+  const [quizIdx, setQuizIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState("");
   const [quizScore, setQuizScore] = useState(0);
   const [lastQuizTotal, setLastQuizTotal] = useState(0);
 
-  // quiz options: always capped to MAX_QUESTIONS
   const [quizOptions, setQuizOptions] = useState({ difficulty: "easy", numQuestions: MAX_QUESTIONS });
-  const [prebuiltQuiz, setPrebuiltQuiz] = useState(null); // optional prebuilt quiz array (capped)
+  const [prebuiltQuiz, setPrebuiltQuiz] = useState(null);
 
-  // --- Chatbot visibility (Practice Bot) ---
   const [showChat, setShowChat] = useState(false);
 
-  // effective user (firebase user or guest)
   const effectiveUser = user || guest;
 
-  // --- Hooks for app-scoped features ---
   const [streak, markPracticed] = useStreak(effectiveUser);
   const [progress, updateProgress] = useProgress(language, effectiveUser);
   const [bookmarks, addBookmark, removeBookmark] = useBookmarks(language, effectiveUser);
 
-  // lessons for the current language
   const lessons = useMemo(() => lessonsData[language] || [], [language]);
   const currLesson = lessons[lessonIdx] || {};
 
-  // Display loading indicator while auth is processed
   if (loading) {
     return (
       <div style={{
@@ -71,7 +62,6 @@ function App() {
     );
   }
 
-  // If not logged in and not guest, show simple auth page
   if (!user && !guest) {
     return (
       <div className="login-page" style={{
@@ -82,7 +72,9 @@ function App() {
         minHeight: "100vh",
         background: "linear-gradient(135deg, #e1ffe7 0%, #fffbe6 100%)"
       }}>
-        <div className="app-title" style={{ marginBottom: 30, fontSize: "2.7em" }}>Language Learning app</div>
+        <div className="app-title" style={{ marginBottom: 30, fontSize: "2.7em" }}>
+          Learn2Talk – Language Learning App
+        </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 10, width: 360 }}>
           <button className="primary-btn" onClick={login}>Login with Google</button>
@@ -101,9 +93,6 @@ function App() {
     );
   }
 
-  // --- Navigation helpers ---
-
-  // Start a specific lesson and show Learn screen
   const startLesson = (idx) => {
     setLessonIdx(idx);
     setScreen("learn");
@@ -114,9 +103,6 @@ function App() {
     setPrebuiltQuiz(null);
   };
 
-  // Start quiz:
-  // - If opts.quiz is an array, use that prebuilt quiz (cap to MAX_QUESTIONS)
-  // - Otherwise enforce generation with MAX_QUESTIONS and let QuizScreen handle generation & flow
   const startQuiz = (opts = {}) => {
     if (opts.quiz && Array.isArray(opts.quiz)) {
       const capped = opts.quiz.slice(0, MAX_QUESTIONS);
@@ -126,7 +112,7 @@ function App() {
     } else {
       setPrebuiltQuiz(null);
       setQuizOptions({ difficulty: opts.difficulty || "easy", numQuestions: MAX_QUESTIONS });
-      setLastQuizTotal(MAX_QUESTIONS); // will be corrected on submit with the actual generated count
+      setLastQuizTotal(MAX_QUESTIONS);
     }
 
     setScreen("quiz");
@@ -135,8 +121,6 @@ function App() {
     setQuizScore(0);
   };
 
-  // Submit quiz results
-  // Accepts either a number or an object { score, total }
   const submitQuiz = (result) => {
     if (result && typeof result === "object") {
       const score = typeof result.score === "number" ? result.score : 0;
@@ -206,7 +190,7 @@ function App() {
   return (
     <div className="app-root">
       <header className="app-header">
-        <div className="app-title">Language Learning app</div>
+        <div className="app-title">Learn2Talk – Language Learning App</div>
 
         <div className="header-controls">
           <select
@@ -300,7 +284,6 @@ function App() {
         )}
       </main>
 
-      {/* Bookmarks Panel */}
       <BookmarksPanel
         open={showBookmarks}
         onClose={() => setShowBookmarks(false)}
@@ -309,7 +292,6 @@ function App() {
         removeBookmark={removeBookmark}
       />
 
-      {/* Floating Practice Bot toggle with SVG Icon */}
       {!showChat && (
         <button
           className="chat-min-button"
@@ -317,7 +299,6 @@ function App() {
           title="Practice Bot"
           aria-label="Open Practice Bot"
         >
-          {/* SVG Chat Icon */}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
             <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16Z" />
           </svg>
@@ -325,7 +306,6 @@ function App() {
         </button>
       )}
 
-      {/* The Chatbot component is now only controlled by the visibility prop */}
       <Chatbot
         lessons={lessons}
         language={language}

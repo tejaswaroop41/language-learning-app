@@ -3,6 +3,6 @@ import App from './App';
 
 test('renders app title', () => {
   render(<App />);
-  const titleElement = screen.getByText(/Language Learning app/i);
+  const titleElement = screen.getByText(/Learn2Talk/i);
   expect(titleElement).toBeInTheDocument();
 });

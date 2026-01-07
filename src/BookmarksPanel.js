@@ -1,11 +1,6 @@
-// Simple panel to view and manage bookmarks for the current language.
-// Shows native script, transliteration and English, with play and remove.
-// Esc closes the panel.
-
 import React, { useEffect } from "react";
 import { speak } from "./speak";
 import { inferLangHintFromText } from "./langHint";
-
 function flattenPhrases(lessons = []) {
   const out = [];
   (lessons || []).forEach((lesson, li) => {
