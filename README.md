@@ -2,6 +2,10 @@
 
 An interactive full-stack language learning web application designed to help users learn languages through quizzes, lessons, and real-time progress tracking.
 
+## Live Demo
+
+🔗 https://new-lan-360b7.web.app
+
 ## Features
 
 - Interactive language lessons
