@@ -1,70 +1,81 @@
-# Getting Started with Create React App
+# Language Learning Platform 🌍
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An interactive full-stack language learning web application designed to help users learn languages through quizzes, lessons, and real-time progress tracking.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Interactive language lessons
+- Quiz-based learning system
+- Firebase Authentication
+- Real-time progress synchronization
+- Responsive mobile-first design
+- User progress tracking
+- Dynamic learning modules
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Frontend
+- HTML
+- CSS
+- JavaScript
+- React
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Backend & Database
+- Firebase Authentication
+- Firebase Realtime Database
 
-### `npm test`
+## Functionalities
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Authentication
+- Secure user login and signup using Firebase Authentication.
 
-### `npm run build`
+### Quiz System
+- Users can attempt quizzes and receive scores instantly.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Progress Tracking
+- Learning progress is synced across sessions using Firebase Realtime Database.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Responsive Design
+- Mobile-first UI supporting desktop, tablet, and mobile devices.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project Structure
 
-### `npm run eject`
+```bash
+language-learning-app/
+│
+├── public/
+├── src/
+├── firebase/
+├── package.json
+└── README.md
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Installation
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+git clone https://github.com/tejaswaroop41/language-learning-app.git
+cd language-learning-app
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Run Locally
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm start
+```
 
-## Learn More
+## Future Improvements
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- AI-powered chatbot tutor
+- Speech recognition
+- Pronunciation analysis
+- Gamification features
+- Leaderboard system
+- Multi-language support
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Author
 
-### Code Splitting
+Tejaswaroop Eddula
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- GitHub: https://github.com/tejaswaroop41
+- LinkedIn: https://linkedin.com/in/teja-swaroop-8732b7368
